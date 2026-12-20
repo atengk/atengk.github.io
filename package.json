@@ -1,6 +1,6 @@
 {
   "name": "atengk.github.io",
-  "description": "阿腾技术网站 - 个人门户与全栈生态矩阵",
+  "description": "Ateng Open Source - 阿腾开源生态门户",
   "private": true,
   "version": "1.0.0",
   "packageManager": "pnpm@11.21.0",

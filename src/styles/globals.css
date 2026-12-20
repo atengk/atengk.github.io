@@ -1,30 +1,91 @@
 /**
- * 全局样式表定义，引入 Tailwind CSS v4 与极简工程底色。
+ * 全局样式表定义，集成 Tailwind CSS v4、中英文无衬线/等宽字体栈、亮暗 color-scheme 映射与微网格底纹。
  *
  * @author Ateng
  * @since 2026-10-10
  */
 @import "tailwindcss";
 
+/* 绑定 Tailwind v4 暗色变体到 html.dark 类名 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 统一中英文回退字体栈，防止 Windows 环境下 font-mono 命中中文时回退为宋体（SimSun） */
+@theme {
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono:
+    "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace;
+}
+
 :root {
+  color-scheme: light dark;
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #94a3b8;
+  --accent-color: #4f46e5;
+}
+
+/* 将 meta[name="color-scheme"] 覆写映射回 CSS 根级 color-scheme，确保原生滚动条与表单一致 */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root.dark {
+  --grid-line: rgba(148, 163, 184, 0.075);
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #475569;
+  --accent-color: #818cf8;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --grid-line: light-dark(rgba(15, 23, 42, 0.04), rgba(148, 163, 184, 0.075));
+    --scrollbar-track: light-dark(#f1f5f9, #0f172a);
+    --scrollbar-thumb: light-dark(#94a3b8, #475569);
+    --accent-color: light-dark(#4f46e5, #818cf8);
+  }
+}
+
+html {
+  accent-color: var(--accent-color);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  overflow-x: hidden;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 微弱高雅的现代工程网格背景图案定义 */
+/* 隐藏 WebKit 搜索框原生清除叉号，由组件内统一清空按钮接管 */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 移除 details/summary 在部分 Safari/Chrome 下的默认三角标记 */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 现代工程 32px 微弱网格背景图案 */
 .bg-subtle-grid {
   background-size: 32px 32px;
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
 }

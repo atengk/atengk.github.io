@@ -1,13 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="light">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        var scheme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', scheme === 'dark');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = scheme;
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="阿腾技术网站 · 聚焦全栈选型决策、自主智能体生态与云原生基础设施" />
-    <title>阿腾技术网站 | Ateng Matrix</title>
+    <meta
+      name="description"
+      content="Ateng Open Source · 阿腾开源生态：生产级全栈工程底座（ateng-boot / ateng-cloud / ateng-ui / ateng-solid）、全域 MCP 协议矩阵与 AI 智能体实践"
+    />
+    <title>Ateng Open Source | 阿腾开源生态</title>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-700">
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
