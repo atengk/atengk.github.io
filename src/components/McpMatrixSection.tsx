@@ -1,5 +1,5 @@
 /**
- * 板块 02：MCP 协议服务矩阵展示组件。
+ * 板块 03：MCP 协议服务矩阵展示组件。
  *
  * 顶部承载 Ateng-MCP 统一文档中枢头卡，下方提供 5 大能力域快捷筛选胶囊与 15 个生产级服务端紧凑网格。
  *
@@ -63,7 +63,7 @@ export function McpMatrixSection({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-            <span>02</span>
+            <span>03</span>
             <span className="w-4 h-px bg-sky-400/60" aria-hidden="true" />
             <span>MCP Ecosystem</span>
           </div>

@@ -1,5 +1,5 @@
 /**
- * 阿腾开源生态全量静态元数据注册表（32 个活跃仓库 + 7 个历史归档仓库）。
+ * 阿腾开源生态全量静态元数据注册表（31 个活跃仓库 + 9 个历史归档仓库）。
  *
  * 所有分发渠道标识与生态规模指标均基于静态契约派生，避免运行时依赖外部 API。
  *
@@ -36,8 +36,8 @@ export const SITE_META = {
 /** 顶栏板块锚点列表 */
 export const NAV_ANCHORS: NavAnchor[] = [
   { id: 'fullstack', label: '全栈体系' },
-  { id: 'mcp', label: 'MCP 矩阵' },
   { id: 'ai', label: 'AI 工程' },
+  { id: 'mcp', label: 'MCP 矩阵' },
   { id: 'devtools', label: '模板工具' },
   { id: 'archive', label: '历史归档' },
 ]
@@ -129,7 +129,7 @@ export const SOLID_SUITE: PolyrepoSuite = {
   ],
 }
 
-/** 板块 2 头卡：MCP 统一文档中枢 */
+/** 板块 3 头卡：MCP 统一文档中枢 */
 export const MCP_HUB: McpHubInfo = {
   id: 'ateng-mcp',
   title: 'Ateng-MCP 统一协议文档中枢',
@@ -150,7 +150,7 @@ export const MCP_DOMAINS: McpDomainMeta[] = [
   { id: 'ai-tools', label: 'AI 与效率工具' },
 ]
 
-/** 板块 2 矩阵：全部 15 个生产级 mcp-server-* 开源仓库 */
+/** 板块 3 矩阵：全部 15 个生产级 mcp-server-* 开源仓库 */
 export const MCP_SERVERS: McpServerItem[] = [
   // 数据与存储（3）
   {
@@ -328,22 +328,8 @@ export const MCP_SERVERS: McpServerItem[] = [
   },
 ]
 
-/** 板块 3：AI 工程与实战知识库（4 项，2×2 对称网格） */
+/** 板块 2：AI 工程与实战知识库（3 项，首卡通栏 + 次行双列） */
 export const AI_PROJECTS: CatalogProject[] = [
-  {
-    id: 'dify-learning',
-    title: 'Dify Learning',
-    repoName: 'dify-learning',
-    subtitle: 'Dify 深度学习知识库与工作流编排实战',
-    description:
-      '系统沉淀 Dify 架构拆解、Docker Compose 私有化部署、RAG 混合检索与重排调优、Workflow / Chatflow 编排及原生 MCP 集成案例。',
-    docsUrl: 'https://atengk.github.io/dify-learning/',
-    repoUrl: 'https://github.com/atengk/dify-learning',
-    badge: '在线知识库',
-    tags: ['Dify', 'RAG & Workflow', 'LLMOps'],
-    icon: 'workflow',
-    accent: 'violet',
-  },
   {
     id: 'langchain-learning',
     title: 'LangChain Learning',
@@ -359,31 +345,32 @@ export const AI_PROJECTS: CatalogProject[] = [
     accent: 'indigo',
   },
   {
-    id: 'skills',
-    title: 'Ateng Skills',
-    repoName: 'skills',
-    subtitle: '全生命周期 AI Agent 软件工程技能库',
+    id: 'dify-learning',
+    title: 'Dify Learning',
+    repoName: 'dify-learning',
+    subtitle: 'Dify 深度学习知识库与工作流编排实战',
     description:
-      '遵循 Open Agent Skills 开放标准，内置 31 项微内核工程技能、30 篇伴随手册与 5 大实战配方，赋能 Antigravity / Claude Code / Cursor。',
-    repoUrl: 'https://github.com/atengk/skills',
-    badge: '31 Skills',
-    tags: ['SDD 规范驱动', 'Open Agent Skills', 'Vendor-Neutral'],
-    icon: 'wand',
-    accent: 'amber',
+      '系统沉淀 Dify 架构拆解、Docker Compose 私有化部署、RAG 混合检索与重排调优、Workflow / Chatflow 编排及原生 MCP 集成案例。',
+    docsUrl: 'https://atengk.github.io/dify-learning/',
+    repoUrl: 'https://github.com/atengk/dify-learning',
+    badge: '在线知识库',
+    tags: ['Dify', 'RAG & Workflow', 'LLMOps'],
+    icon: 'workflow',
+    accent: 'violet',
   },
   {
-    id: 'ateng-agent',
-    title: 'Ateng-Agent',
-    repoName: 'Ateng-Agent',
-    subtitle: '自主编程智能体实战手册与研发规范',
+    id: 'mattpocock-learning',
+    title: 'Matt Pocock Learning',
+    repoName: 'mattpocock-learning',
+    subtitle: 'Matt Pocock Skills (v1.3.2) 27 技能工程化实战手册',
     description:
-      '面向 Google Antigravity、Codex、Claude Code 等自主编程 Harness，系统记录工具链配置、工程协作规约、MCP 与技能编排实践。',
-    docsUrl: 'https://atengk.github.io/Ateng-Agent/',
-    repoUrl: 'https://github.com/atengk/Ateng-Agent',
+      '覆盖需求追问、领域建模、任务拆解、TDD 实施到评审重构全流程，含 6 套真实项目组合剧本与零依赖 Java 21 + Spring Boot 3 演练靶场。',
+    docsUrl: 'https://atengk.github.io/mattpocock-learning/',
+    repoUrl: 'https://github.com/atengk/mattpocock-learning',
     badge: '实战手册',
-    tags: ['Coding Agent', 'Harness 工作流', 'MCP & Skills'],
-    icon: 'bot',
-    accent: 'sky',
+    tags: ['Agent Skills', 'TDD & 重构', 'Java 21 靶场'],
+    icon: 'wand',
+    accent: 'amber',
   },
 ]
 
@@ -458,7 +445,7 @@ export const DEVTOOLS_PROJECTS: CatalogProject[] = [
   },
 ]
 
-/** 板块 5：历史归档资产（7 项，默认折叠并附迁移指引） */
+/** 板块 5：历史归档资产（9 项，默认折叠并附迁移指引） */
 export const ARCHIVED_PROJECTS: ArchivedProject[] = [
   {
     id: 'archive-project',
@@ -537,19 +524,40 @@ export const ARCHIVED_PROJECTS: ArchivedProject[] = [
     archiveReason: '独立个人实验项目归档',
     tags: ['Python + FastAPI', '长连接协议'],
   },
+  {
+    id: 'archive-skills',
+    title: 'Ateng Skills',
+    repoName: 'skills',
+    description:
+      '遵循 Open Agent Skills 开放标准，内置 31 项微内核工程技能、30 篇伴随手册与 5 大实战配方，赋能 Antigravity / Claude Code / Cursor。',
+    repoUrl: 'https://github.com/atengk/skills',
+    archiveReason: '阶段性 Agent 技能库归档',
+    tags: ['Open Agent Skills', 'SDD 规范驱动'],
+  },
+  {
+    id: 'archive-ateng-agent',
+    title: 'Ateng-Agent',
+    repoName: 'Ateng-Agent',
+    description:
+      '面向 Google Antigravity、Codex、Claude Code 等自主编程 Harness，系统记录工具链配置、工程协作规约、MCP 与技能编排实践。',
+    docsUrl: 'https://atengk.github.io/Ateng-Agent/',
+    repoUrl: 'https://github.com/atengk/Ateng-Agent',
+    archiveReason: '阶段性编程智能体实战手册归档',
+    tags: ['Coding Agent', 'Harness 工作流'],
+  },
 ]
 
-/** 活跃开源仓库总数（静态派生：3 底座 + 1 套件 + 3 子仓 + 1 MCP 中枢 + 15 MCP 服务 + 4 AI + 5 工具模板 = 32） */
+/** 活跃开源仓库总数（静态派生：3 底座 + 1 套件 + 3 子仓 + 3 AI + 1 MCP 中枢 + 15 MCP 服务 + 5 工具模板 = 31） */
 export const ACTIVE_REPO_COUNT =
   FOUNDATIONS.length +
   1 +
   SOLID_SUITE.subRepos.length +
+  AI_PROJECTS.length +
   1 +
   MCP_SERVERS.length +
-  AI_PROJECTS.length +
   DEVTOOLS_PROJECTS.length
 
-/** 全站索引开源仓库总数（32 活跃 + 7 归档 = 39） */
+/** 全站索引开源仓库总数（31 活跃 + 9 归档 = 40） */
 export const TOTAL_REPO_COUNT = ACTIVE_REPO_COUNT + ARCHIVED_PROJECTS.length
 
 /** Hero 一行生态概览项（与下方四大活跃板块 1:1 严格对齐，仓库数由注册表自动派生） */
@@ -561,16 +569,16 @@ export const ECOSYSTEM_METRICS: EcosystemMetric[] = [
     accent: 'indigo',
   },
   {
-    label: 'MCP 协议矩阵',
-    count: 1 + MCP_SERVERS.length,
-    href: '#mcp',
-    accent: 'sky',
-  },
-  {
     label: 'AI 工程与知识库',
     count: AI_PROJECTS.length,
     href: '#ai',
     accent: 'violet',
+  },
+  {
+    label: 'MCP 协议矩阵',
+    count: 1 + MCP_SERVERS.length,
+    href: '#mcp',
+    accent: 'sky',
   },
   {
     label: '交付基线与工具',

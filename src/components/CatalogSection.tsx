@@ -1,5 +1,5 @@
 /**
- * 通用活跃项目目录板块组件（复用于板块 03 AI 工程知识库与板块 04 交付基线及效率工具）。
+ * 通用活跃项目目录板块组件（复用于板块 02 AI 工程知识库与板块 04 交付基线及效率工具）。
  *
  * 采用无障碍双入口卡片设计：存在在线站点时整卡主跳 GitHub Pages，右上角提供独立 GitHub 源码入口；
  * 纯代码仓库卡片则直接跳转 GitHub 仓库，避免非法嵌套链接。
@@ -15,7 +15,7 @@ import { ACCENT_STYLES, CatalogIcon, GithubMark } from './Icons'
 export interface CatalogSectionProps {
   /** 板块 DOM 锚点 ID */
   id: string
-  /** 序号标识（如 03 / 04） */
+  /** 序号标识（如 02 / 04） */
   indexLabel: string
   /** 英文领域副标签 */
   eyebrow: string
@@ -29,7 +29,7 @@ export interface CatalogSectionProps {
   projects: CatalogProject[]
   /** 桌面端网格列数形态 */
   columns: 2 | 3
-  /** 是否让首卡在 3 列未筛选态下占 2 列以消除 5 卡尾行空洞 */
+  /** 是否在未筛选态下让首卡占满多余列宽（3 列 5 卡占 2 列，2 列 3 卡通栏）以消除尾行空洞 */
   featuredFirst?: boolean
 }
 
@@ -48,7 +48,9 @@ export function CatalogSection({
     return null
   }
 
-  const shouldSpanFirst = featuredFirst && columns === 3 && projects.length === 5
+  const shouldSpanFirst =
+    featuredFirst &&
+    ((columns === 3 && projects.length === 5) || (columns === 2 && projects.length === 3))
 
   return (
     <section id={id} className="scroll-mt-20 space-y-5">

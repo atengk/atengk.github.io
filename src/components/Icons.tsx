@@ -135,7 +135,7 @@ const DUOTONE_GLYPHS: Record<IconKey, ReactNode> = {
     </>
   ),
 
-  // 02 · MCP 协议中枢与 15 服务端
+  // 03 · MCP 协议中枢与 15 服务端
   hub: (
     <>
       <circle cx="12" cy="12" r="3.2" fill="currentColor" fillOpacity="0.26" stroke="currentColor" strokeWidth="1.75" />
@@ -275,7 +275,7 @@ const DUOTONE_GLYPHS: Record<IconKey, ReactNode> = {
     </>
   ),
 
-  // 03 · AI 工程与实战知识库
+  // 02 · AI 工程与实战知识库
   workflow: (
     <>
       <rect x="3" y="4.5" width="6.5" height="6" rx="1.8" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="1.75" />

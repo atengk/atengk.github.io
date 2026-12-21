@@ -39,12 +39,12 @@
 - **现代开源生态总站排版**：吸顶玻璃态导航、工程化 Hero 与四大活跃板块一行直达概览、五大语义板块分层呈现与规范开源页脚。
 - **底座 ➔ 框架拓扑表达**：直观呈现 `ateng-boot`、`ateng-cloud`、`ateng-ui` 三大基础设施底座单向支撑 `ateng-solid` 多仓聚合套件（含 3 个独立子仓一跳直达）。
 - **全域 MCP 协议矩阵**：顶部接入 `Ateng-MCP` 文档中枢，下方按 5 大生产能力域提供快捷筛选与 15 个 `mcp-server-*` 服务端紧凑目录。
-- **零运行时外部 API 依赖**：全量 39 个开源仓库与分发渠道徽章（Maven Central / npm / PyPI / GHCR / `llms.txt`）均由纯静态 TypeScript 注册表驱动，加载零抖动、不惧限流与外链裂图。
+- **零运行时外部 API 依赖**：全量 40 个开源仓库与分发渠道徽章（Maven Central / npm / PyPI / GHCR / `llms.txt`）均由纯静态 TypeScript 注册表驱动，加载零抖动、不惧限流与外链裂图。
 - **轻量实用交互**：支持 `Ctrl/⌘ + K`（或 `/`）跨板块实时检索、原生 `<details>` 历史归档默认折叠与搜索命中自动展开，以及防首屏闪烁的亮/暗双模切换与跨标签页同步。
 
 ---
 
-## 全景生态板块（32 活跃仓库 + 7 归档仓库）
+## 全景生态板块（31 活跃仓库 + 9 归档仓库）
 
 ### 01 · 全栈工程体系（7 仓库）
 
@@ -58,7 +58,15 @@
 | └ 自研前端 | `ateng-solid-admin-web` | 基于 `@atengk/*` + Tailwind CSS v4 自研极简管理后台 | Vue 3.5 · Element Plus | [GitHub](https://github.com/atengk/ateng-solid-admin-web) |
 | └ 生态前端 | `ateng-solid-admin-web-vben` | 基于 Vue Vben Admin v5 + antdv-next + VxeTable 管理后台 | Vben v5 · 平行双轨 | [GitHub](https://github.com/atengk/ateng-solid-admin-web-vben) |
 
-### 02 · MCP 协议服务矩阵（1 文档中枢 + 15 服务端）
+### 02 · AI 工程与实战知识库（3 仓库）
+
+| 项目 | 定位 | 入口 |
+| :--- | :--- | :--- |
+| **LangChain Learning** | LangChain / LangGraph 生产级 AI Agent 渐进式实战教程 | [在线教程](https://atengk.github.io/langchain-learning/) · [GitHub](https://github.com/atengk/langchain-learning) |
+| **Dify Learning** | Dify 深度学习知识库、RAG 调优与工作流编排实战 | [在线知识库](https://atengk.github.io/dify-learning/) · [GitHub](https://github.com/atengk/dify-learning) |
+| **Matt Pocock Learning** | Matt Pocock Skills (v1.3.2) 27 技能工程化实战手册与 Java 21 靶场 | [在线手册](https://atengk.github.io/mattpocock-learning/) · [GitHub](https://github.com/atengk/mattpocock-learning) |
+
+### 03 · MCP 协议服务矩阵（1 文档中枢 + 15 服务端）
 
 - **统一文档中枢**：[Ateng-MCP 在线文档](https://atengk.github.io/Ateng-MCP/) · [GitHub](https://github.com/atengk/Ateng-MCP)
 - **数据与存储**：[`mcp-server-rdbms`](https://github.com/atengk/mcp-server-rdbms) · [`mcp-server-redis`](https://github.com/atengk/mcp-server-redis) · [`mcp-server-s3`](https://github.com/atengk/mcp-server-s3)
@@ -66,15 +74,6 @@
 - **云原生与主机**：[`mcp-server-kubernetes`](https://github.com/atengk/mcp-server-kubernetes) · [`mcp-server-ssh`](https://github.com/atengk/mcp-server-ssh) · [`mcp-server-nacos`](https://github.com/atengk/mcp-server-nacos)
 - **网络与逆向**：[`mcp-server-tcp`](https://github.com/atengk/mcp-server-tcp) · [`mcp-server-traffic-inspector`](https://github.com/atengk/mcp-server-traffic-inspector) · [`mcp-server-reverse`](https://github.com/atengk/mcp-server-reverse)
 - **AI 与效率工具**：[`mcp-server-rag`](https://github.com/atengk/mcp-server-rag) · [`mcp-server-api-client`](https://github.com/atengk/mcp-server-api-client) · [`mcp-server-email`](https://github.com/atengk/mcp-server-email)
-
-### 03 · AI 工程与实战知识库（4 仓库）
-
-| 项目 | 定位 | 入口 |
-| :--- | :--- | :--- |
-| **Dify Learning** | Dify 深度学习知识库、RAG 调优与工作流编排实战 | [在线知识库](https://atengk.github.io/dify-learning/) · [GitHub](https://github.com/atengk/dify-learning) |
-| **LangChain Learning** | LangChain / LangGraph 生产级 AI Agent 渐进式实战教程 | [在线教程](https://atengk.github.io/langchain-learning/) · [GitHub](https://github.com/atengk/langchain-learning) |
-| **Ateng Skills** | 遵循 Open Agent Skills 的 31 项全生命周期工程技能库 | [GitHub](https://github.com/atengk/skills) |
-| **Ateng-Agent** | 自主编程智能体实战手册与工程协作规范 | [在线手册](https://atengk.github.io/Ateng-Agent/) · [GitHub](https://github.com/atengk/Ateng-Agent) |
 
 ### 04 · 交付基线与效率工具（5 仓库）
 
@@ -86,9 +85,9 @@
 | **clip** | 基于 Tauri v2 + Rust + React 的跨平台桌面剪贴板历史管理器 | [GitHub](https://github.com/atengk/clip) |
 | **Ateng-Tools** | 纯前端离线安全开发者在线工具箱 | [在线工具](https://atengk.github.io/Ateng-Tools/) · [GitHub](https://github.com/atengk/Ateng-Tools) |
 
-### 05 · 历史归档（7 仓库，默认折叠展示）
+### 05 · 历史归档（9 仓库，默认折叠展示）
 
-保留 `Ateng-Project`（推荐迁移至 `ateng-solid`）、`Ateng-Java`（推荐 `ateng-boot` / `ateng-cloud`）、`Ateng-Vue`（推荐 `ateng-ui`）、`Ateng-Linux`（推荐 `deploy-templates`）、`fullstack-matrix`、`ruankao-software-designer` 与 `sxd-bot` 的历史访问外链。
+保留 `Ateng-Project`（推荐迁移至 `ateng-solid`）、`Ateng-Java`（推荐 `ateng-boot` / `ateng-cloud`）、`Ateng-Vue`（推荐 `ateng-ui`）、`Ateng-Linux`（推荐 `deploy-templates`）、`fullstack-matrix`、`ruankao-software-designer`、`sxd-bot`、`Ateng Skills` 与 `Ateng-Agent` 的历史访问外链。
 
 ---
 
@@ -105,13 +104,13 @@ atengk.github.io/
 │   │   ├── SiteHeader.tsx          # 吸顶导航栏（锚点、Ctrl/⌘+K 检索、亮暗切换）
 │   │   ├── OpenSourceHero.tsx      # 工程化 Hero 与静态派生生态规模指标
 │   │   ├── FullStackSection.tsx    # 板块 01：三大底座 → ateng-solid 聚合套件
-│   │   ├── McpMatrixSection.tsx    # 板块 02：Ateng-MCP 文档中枢与 15 服务端筛选矩阵
-│   │   ├── CatalogSection.tsx      # 板块 03 & 04：双入口项目卡片通用板块
+│   │   ├── McpMatrixSection.tsx    # 板块 03：Ateng-MCP 文档中枢与 15 服务端筛选矩阵
+│   │   ├── CatalogSection.tsx      # 板块 02 & 04：双入口项目卡片通用板块
 │   │   ├── ArchiveSection.tsx      # 板块 05：原生 <details> 历史归档折叠区
 │   │   └── SiteFooter.tsx          # 开源许可证与社区页脚
 │   ├── data/
 │   │   ├── types.ts                # 强类型领域模型定义
-│   │   └── catalog.ts              # 39 仓全量静态注册表与指标派生
+│   │   └── catalog.ts              # 40 仓全量静态注册表与指标派生
 │   ├── lib/
 │   │   ├── theme.ts                # 亮暗主题切换、color-scheme 同步与跨标签监听
 │   │   └── utils.ts                # Tailwind 类名合并工具 (cn)

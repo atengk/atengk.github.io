@@ -273,25 +273,26 @@ export default function App() {
               visibleSubRepos={filtered.visibleSubRepos}
             />
 
-            {/* 板块 02：MCP 协议服务矩阵 */}
+            {/* 板块 02：AI 工程与实战知识库 */}
+            <CatalogSection
+              id="ai"
+              indexLabel="02"
+              eyebrow="AI Engineering & Learning"
+              title="AI 工程与实战知识库"
+              subtitle="从 LangChain / Dify 工作流实战到 Matt Pocock 技能工程化实践"
+              eyebrowToneClass="text-violet-600 dark:text-violet-400"
+              projects={filtered.aiProjects}
+              columns={2}
+              featuredFirst={!isSearching}
+            />
+
+            {/* 板块 03：MCP 协议服务矩阵 */}
             <McpMatrixSection
               hub={MCP_HUB}
               showHub={filtered.showMcpHub}
               servers={filtered.mcpServers}
               activeDomain={activeMcpDomain}
               onDomainChange={setActiveMcpDomain}
-            />
-
-            {/* 板块 03：AI 工程与实战知识库 */}
-            <CatalogSection
-              id="ai"
-              indexLabel="03"
-              eyebrow="AI Engineering & Learning"
-              title="AI 工程与实战知识库"
-              subtitle="从 Dify / LangChain 工作流实战到跨客户端 Agent 工程技能规范"
-              eyebrowToneClass="text-violet-600 dark:text-violet-400"
-              projects={filtered.aiProjects}
-              columns={2}
             />
 
             {/* 板块 04：交付基线与效率工具 */}
