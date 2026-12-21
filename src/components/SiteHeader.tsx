@@ -64,14 +64,14 @@ export function SiteHeader({ searchQuery, onSearchChange, theme, onToggleTheme }
         {/* 1. 左侧品牌标识 */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+          className="group inline-flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
         >
-          <BrandMark className="w-8 h-8" />
+          <BrandMark className="w-7 h-7 transition-transform duration-200 group-hover:scale-105" />
           <span className="flex items-center gap-2">
-            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="text-sm sm:text-base font-extrabold tracking-tight text-slate-950 dark:text-white">
               Ateng
             </span>
-            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md font-mono text-[10px] font-semibold tracking-wider uppercase bg-slate-100 text-slate-600 border border-slate-200/80 dark:bg-slate-800/90 dark:text-slate-300 dark:border-slate-700">
+            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase bg-slate-100 text-slate-600 border border-slate-200/90 dark:bg-slate-800/90 dark:text-slate-300 dark:border-slate-700">
               OSS
             </span>
           </span>

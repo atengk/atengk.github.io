@@ -15,7 +15,7 @@ export function SiteFooter() {
     <footer className="relative z-10 border-t border-slate-900/[0.06] dark:border-white/[0.08] bg-white/60 dark:bg-slate-950/60 backdrop-blur-sm">
       <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-          <BrandMark className="w-5 h-5 rounded-md" />
+          <BrandMark className="w-4.5 h-4.5" />
           <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
             {SITE_META.brand}
           </span>

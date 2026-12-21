@@ -1,5 +1,5 @@
 /**
- * 门户品牌标识（V1 A-Stack）与风格 A 定制双色几何 SVG 图标体系。
+ * 门户品牌标识（构架双翼 Tri-Arch 无框矢量标）与风格 A 定制双色几何 SVG 图标体系。
  *
  * 所有领域图标严格遵循统一 24×24 几何网格、1.75px 锐利描边与半透明双色实面规范，
  * 通过 currentColor 原生适配亮/暗双模，兼顾高品牌辨识度与极低运行时体积。
@@ -7,38 +7,57 @@
  * @author Ateng
  * @since 2026-12-20
  */
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import type { AccentTone, IconKey } from '../data/types'
 import { cn } from '../lib/utils'
 
 /**
- * V1 A-Stack 品牌几何主标组件（自动适配亮色黑底青顶 / 暗色白底靛顶双模配色）。
+ * 构架双翼（Tri-Arch）无框品牌主标组件。
  *
- * @param props.className 尺寸样式类名
+ * 由左脊主翼（深墨/雪白）、靛蓝右翼与中部天青→翠绿协议锁扣三元咬合构成，
+ * 呼应全栈三大底座与 MCP 生态拓扑；采用实例隔离渐变 ID 防止导航栏与页脚同屏冲突。
+ *
+ * @param props.className 尺寸与过渡样式类名
  */
-export function BrandMark({ className = 'w-8 h-8' }: { className?: string }) {
+export function BrandMark({ className = 'w-7 h-7' }: { className?: string }) {
+  const bridgeGradientId = `ateng-brand-bridge-${useId().replace(/:/g, '')}`
+
   return (
-    <span
-      className={cn(
-        'inline-flex items-center justify-center rounded-lg shadow-xs shrink-0 transition-colors duration-200',
-        'bg-slate-900 dark:bg-white',
-        className
-      )}
+    <svg
+      viewBox="0 0 64 64"
+      className={cn('shrink-0', className)}
+      fill="none"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 64 64" className="w-[70%] h-[70%]" fill="none">
-        <path d="M32 10L41.5 28H22.5L32 10Z" className="fill-sky-400 dark:fill-indigo-600" />
-        <path d="M19.8 33H44.2L48.4 41H15.6L19.8 33Z" className="fill-white dark:fill-slate-950" />
-        <path
-          d="M13 46H26.5L23.5 53H9.5L13 46Z"
-          className="fill-white/90 dark:fill-slate-950/90"
-        />
-        <path
-          d="M37.5 46H51L54.5 53H40.5L37.5 46Z"
-          className="fill-white/90 dark:fill-slate-950/90"
-        />
-      </svg>
-    </span>
+      <defs>
+        <linearGradient
+          id={bridgeGradientId}
+          x1="25"
+          y1="44"
+          x2="39"
+          y2="44"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" className="[stop-color:#0EA5E9] dark:[stop-color:#38BDF8]" />
+          <stop offset="100%" className="[stop-color:#10B981] dark:[stop-color:#34D399]" />
+        </linearGradient>
+      </defs>
+      {/* 主翼（左脊 + 顶冠） */}
+      <path
+        d="M9.4 54C8.1 54 7.3 52.7 7.9 51.5L29.6 9.8C30.8 7.5 33.2 7.5 34.4 9.8L37.1 15C37.6 16 37.6 17.2 37.1 18.2L20 52.5C19.5 53.4 18.6 54 17.6 54H9.4Z"
+        className="fill-slate-900 dark:fill-slate-50 transition-colors duration-200"
+      />
+      {/* 右翼（靛蓝架构腿） */}
+      <path
+        d="M39.3 22.8C39.8 21.8 41.2 21.8 41.7 22.8L56.1 51.5C56.7 52.7 55.9 54 54.6 54H46.4C45.4 54 44.5 53.4 44 52.5L34.7 33.9C34.3 33.1 34.3 32.1 34.7 31.3L39.3 22.8Z"
+        className="fill-indigo-600 dark:fill-indigo-400 transition-colors duration-200"
+      />
+      {/* 中枢锁扣（天青 → 翠绿协议桥） */}
+      <path
+        d="M29.4 40.2C29.8 39.4 30.6 39 31.5 39H32.5C33.4 39 34.2 39.4 34.6 40.2L38.4 47.6C38.9 48.5 38.2 49.6 37.2 49.6H26.8C25.8 49.6 25.1 48.5 25.6 47.6L29.4 40.2Z"
+        fill={`url(#${bridgeGradientId})`}
+      />
+    </svg>
   )
 }
 

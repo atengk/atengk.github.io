@@ -96,11 +96,11 @@
 ```text
 atengk.github.io/
 ├── public/
-│   ├── favicon.svg                 # V1 A-Stack 站点矢量 Favicon
-│   └── logo.svg                    # V1 A-Stack 品牌矢量 Logo
+│   ├── favicon.svg                 # 构架双翼（Tri-Arch）站点矢量 Favicon
+│   └── logo.svg                    # 构架双翼（Tri-Arch）品牌矢量 Logo
 ├── src/
 │   ├── components/
-│   │   ├── Icons.tsx               # V1 A-Stack 品牌主标与风格 A 双色几何 SVG 图标库
+│   │   ├── Icons.tsx               # 构架双翼无框品牌主标与风格 A 双色几何 SVG 图标库
 │   │   ├── SiteHeader.tsx          # 吸顶导航栏（锚点、Ctrl/⌘+K 检索、亮暗切换）
 │   │   ├── OpenSourceHero.tsx      # 工程化 Hero 与静态派生生态规模指标
 │   │   ├── FullStackSection.tsx    # 板块 01：三大底座 → ateng-solid 聚合套件

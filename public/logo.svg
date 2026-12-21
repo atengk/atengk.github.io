@@ -1,7 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="#0F172A" />
-  <path d="M64 20L83 56H45L64 20Z" fill="#38BDF8" />
-  <path d="M39.6 66H88.4L96.8 82H31.2L39.6 66Z" fill="#FFFFFF" />
-  <path d="M26 92H53L47 106H19L26 92Z" fill="#FFFFFF" fill-opacity="0.9" />
-  <path d="M75 92H102L109 106H81L75 92Z" fill="#FFFFFF" fill-opacity="0.9" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .brand-primary { fill: #0F172A; }
+    .brand-wing { fill: #4F46E5; }
+    .brand-bridge-start { stop-color: #0EA5E9; }
+    .brand-bridge-end { stop-color: #10B981; }
+    @media (prefers-color-scheme: dark) {
+      .brand-primary { fill: #F8FAFC; }
+      .brand-wing { fill: #818CF8; }
+      .brand-bridge-start { stop-color: #38BDF8; }
+      .brand-bridge-end { stop-color: #34D399; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ateng-logo-bridge" x1="25" y1="44" x2="39" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9" class="brand-bridge-start" />
+      <stop offset="100%" stop-color="#10B981" class="brand-bridge-end" />
+    </linearGradient>
+  </defs>
+  <path
+    fill="#0F172A"
+    class="brand-primary"
+    d="M9.4 54C8.1 54 7.3 52.7 7.9 51.5L29.6 9.8C30.8 7.5 33.2 7.5 34.4 9.8L37.1 15C37.6 16 37.6 17.2 37.1 18.2L20 52.5C19.5 53.4 18.6 54 17.6 54H9.4Z"
+  />
+  <path
+    fill="#4F46E5"
+    class="brand-wing"
+    d="M39.3 22.8C39.8 21.8 41.2 21.8 41.7 22.8L56.1 51.5C56.7 52.7 55.9 54 54.6 54H46.4C45.4 54 44.5 53.4 44 52.5L34.7 33.9C34.3 33.1 34.3 32.1 34.7 31.3L39.3 22.8Z"
+  />
+  <path
+    fill="url(#ateng-logo-bridge)"
+    d="M29.4 40.2C29.8 39.4 30.6 39 31.5 39H32.5C33.4 39 34.2 39.4 34.6 40.2L38.4 47.6C38.9 48.5 38.2 49.6 37.2 49.6H26.8C25.8 49.6 25.1 48.5 25.6 47.6L29.4 40.2Z"
+  />
 </svg>
