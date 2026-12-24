@@ -1,5 +1,5 @@
 /**
- * 板块 05：历史归档折叠展示组件。
+ * 板块 06：历史归档折叠展示组件。
  *
  * 采用原生 HTML <details> / <summary> 承载归档内容，兼顾默认低视觉干扰、
  * 浏览器原生 Ctrl+F 页内检索自动展开及全局搜索命中自动展开，并提供新一代替代项目跳转指引。
@@ -30,7 +30,7 @@ export function ArchiveSection({ projects, forceOpen }: ArchiveSectionProps) {
   const isExpanded = forceOpen || userOpen
 
   return (
-    <section id="archive" className="scroll-mt-20">
+    <section id="archive" aria-label="历史归档项目" className="scroll-mt-20">
       <details
         open={isExpanded}
         onToggle={(event) => {
@@ -56,17 +56,17 @@ export function ArchiveSection({ projects, forceOpen }: ArchiveSectionProps) {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  05 · Archive
+                  06 · Archive
                 </span>
-                <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-200">
+                <span className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-200">
                   历史归档项目
-                </h2>
+                </span>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums bg-white/80 text-slate-500 border border-slate-900/[0.06] dark:bg-slate-800 dark:text-slate-400 dark:border-white/[0.07]">
                   {projects.length} 项
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                早期技术文档与阶段性项目，保留原外链可访问；新项目推荐优先使用上方新一代活跃体系
+                早期脚手架与阶段性实验项目，保留原外链可访问；新项目推荐优先使用上方新一代活跃体系
               </p>
             </div>
           </div>

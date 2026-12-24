@@ -82,6 +82,23 @@ summary::-webkit-details-marker {
   display: none;
 }
 
+/* 原生 <details> 渐进式展开/收起平滑高度过渡（受减弱动态偏好约束） */
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size 0.25s ease-in-out, content-visibility 0.25s ease-in-out allow-discrete;
+  }
+}
+
 /* 现代工程 32px 微弱网格背景图案 */
 .bg-subtle-grid {
   background-size: 32px 32px;

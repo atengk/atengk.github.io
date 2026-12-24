@@ -39,6 +39,9 @@ export type IconKey =
   | 'package-check'
   | 'clipboard'
   | 'wrench'
+  | 'java'
+  | 'vue'
+  | 'linux'
   | 'archive'
 
 /** 视觉强调色板键名 */
@@ -215,7 +218,7 @@ export interface ArchivedProject {
   tags: string[]
 }
 
-/** Hero 四大活跃板块概览直达项 */
+/** Hero 四大活跃主力板块概览直达项 */
 export interface EcosystemMetric {
   /** 板块名称 */
   label: string

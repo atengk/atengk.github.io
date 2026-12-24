@@ -400,7 +400,78 @@ const DUOTONE_GLYPHS: Record<IconKey, ReactNode> = {
     </>
   ),
 
-  // 05 · 历史归档
+  // 05 · 早期技术沉淀（Java / Vue / Linux）
+  java: (
+    <>
+      <path
+        d="M5 10.5H15.5V15C15.5 17.5 13.5 19.5 11 19.5H9.5C7 19.5 5 17.5 5 15V10.5Z"
+        fill="currentColor"
+        fillOpacity="0.22"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15.5 11.5H17.5C18.88 11.5 20 12.62 20 14C20 15.38 18.88 16.5 17.5 16.5H15.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8.5 7.5C8.5 6.3 9.7 5.8 9.7 4.5M12 7.5C12 6.3 13.2 5.8 13.2 4.5M4.5 21H16.5"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  vue: (
+    <>
+      <path
+        d="M3.5 5.5H8.2L12 12L15.8 5.5H20.5L12 20L3.5 5.5Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.6 5.5L12 13L16.4 5.5"
+        fill="currentColor"
+        fillOpacity="0.24"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
+  linux: (
+    <>
+      <rect
+        x="3.5"
+        y="4.5"
+        width="17"
+        height="15"
+        rx="3"
+        fill="currentColor"
+        fillOpacity="0.16"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <path d="M3.5 9H20.5" stroke="currentColor" strokeWidth="1.65" />
+      <circle cx="6.8" cy="6.8" r="0.9" fill="currentColor" />
+      <circle cx="9.6" cy="6.8" r="0.9" fill="currentColor" />
+      <path
+        d="M7.5 12.5L10.3 14.5L7.5 16.5M12.2 16.5H16.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
+
+  // 06 · 历史归档
   archive: (
     <>
       <rect x="3" y="4.5" width="18" height="4.5" rx="1.5" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="1.75" />

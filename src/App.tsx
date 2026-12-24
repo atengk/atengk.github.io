@@ -1,7 +1,7 @@
 /**
  * 阿腾开源生态门户根组件。
  *
- * 统筹亮/暗主题同步、跨板块实时检索过滤、背景工程网格以及五大语义板块的布局编排。
+ * 统筹亮/暗主题同步、跨板块实时检索过滤、背景工程网格以及六大语义板块的布局编排。
  *
  * @author Ateng
  * @since 2026-10-10
@@ -19,6 +19,7 @@ import {
   AI_PROJECTS,
   ARCHIVED_PROJECTS,
   DEVTOOLS_PROJECTS,
+  DOCS_PROJECTS,
   FOUNDATIONS,
   MCP_DOMAINS,
   MCP_HUB,
@@ -28,7 +29,7 @@ import {
 import type { McpDomainId } from './data/types'
 import { applyTheme, readCurrentTheme, subscribeThemeStorage, type ColorScheme } from './lib/theme'
 
-const QUICK_SEARCH_SUGGESTIONS = ['ateng-boot', 'ateng-solid', 'MCP', 'Python', 'Vue 3', 'Docker']
+const QUICK_SEARCH_SUGGESTIONS = ['ateng-boot', 'ateng-solid', 'MCP', 'Java', 'Vue 3', 'Linux']
 
 const MCP_DOMAIN_LABEL_MAP = new Map(MCP_DOMAINS.map((domain) => [domain.id, domain.label]))
 
@@ -77,7 +78,7 @@ export default function App() {
   const normalizedQuery = searchQuery.trim().toLowerCase()
   const isSearching = normalizedQuery.length > 0
 
-  // 统一计算五大板块筛选结果与总命中数
+  // 统一计算六大板块筛选结果与总命中数
   const filtered = useMemo(() => {
     const foundations = FOUNDATIONS.filter((item) =>
       matchesQuery(normalizedQuery, [
@@ -148,6 +149,17 @@ export default function App() {
       ])
     )
 
+    const docsProjects = DOCS_PROJECTS.filter((project) =>
+      matchesQuery(normalizedQuery, [
+        project.title,
+        project.repoName,
+        project.subtitle,
+        project.description,
+        project.badge,
+        ...project.tags,
+      ])
+    )
+
     const archivedProjects = ARCHIVED_PROJECTS.filter((project) =>
       matchesQuery(normalizedQuery, [
         project.title,
@@ -166,6 +178,7 @@ export default function App() {
       mcpServers.length +
       aiProjects.length +
       devtoolsProjects.length +
+      docsProjects.length +
       archivedProjects.length
 
     return {
@@ -176,6 +189,7 @@ export default function App() {
       mcpServers,
       aiProjects,
       devtoolsProjects,
+      docsProjects,
       archivedProjects,
       totalMatches,
     }
@@ -224,7 +238,13 @@ export default function App() {
                 {filtered.totalMatches}
               </span>{' '}
               项开源资产
-              {filtered.archivedProjects.length > 0 && '（已自动展开匹配的历史归档）'}
+              {filtered.mcpServers.length > 0 && filtered.archivedProjects.length > 0
+                ? '（已自动展开匹配的 MCP 服务与历史归档）'
+                : filtered.mcpServers.length > 0
+                  ? '（已自动展开匹配的 MCP 服务）'
+                  : filtered.archivedProjects.length > 0
+                    ? '（已自动展开匹配的历史归档）'
+                    : null}
             </p>
             <button
               type="button"
@@ -293,6 +313,7 @@ export default function App() {
               servers={filtered.mcpServers}
               activeDomain={activeMcpDomain}
               onDomainChange={setActiveMcpDomain}
+              forceOpen={isSearching && filtered.mcpServers.length > 0}
             />
 
             {/* 板块 04：交付基线与效率工具 */}
@@ -308,7 +329,19 @@ export default function App() {
               featuredFirst={!isSearching}
             />
 
-            {/* 板块 05：历史归档 */}
+            {/* 板块 05：早期技术沉淀 */}
+            <CatalogSection
+              id="docs"
+              indexLabel="05"
+              eyebrow="Early Works & Notes"
+              title="早期技术沉淀"
+              subtitle="早年倾注心血整理的 Java / Vue / Linux 专题文档站，虽已淡出主力，仍独立保留供查阅留念"
+              eyebrowToneClass="text-amber-600 dark:text-amber-400"
+              projects={filtered.docsProjects}
+              columns={3}
+            />
+
+            {/* 板块 06：历史归档 */}
             <ArchiveSection
               projects={filtered.archivedProjects}
               forceOpen={isSearching && filtered.archivedProjects.length > 0}

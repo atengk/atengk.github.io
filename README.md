@@ -36,15 +36,16 @@
 
 ## 核心特性
 
-- **现代开源生态总站排版**：吸顶玻璃态导航、工程化 Hero 与四大活跃板块一行直达概览、五大语义板块分层呈现与规范开源页脚。
+- **现代开源生态总站排版**：吸顶玻璃态导航、工程化 Hero 与四大活跃主力板块一行直达概览、六大语义板块分层呈现与规范开源页脚。
 - **底座 ➔ 框架拓扑表达**：直观呈现 `ateng-boot`、`ateng-cloud`、`ateng-ui` 三大基础设施底座单向支撑 `ateng-solid` 多仓聚合套件（含 3 个独立子仓一跳直达）。
-- **全域 MCP 协议矩阵**：顶部接入 `Ateng-MCP` 文档中枢，下方按 5 大生产能力域提供快捷筛选与 15 个 `mcp-server-*` 服务端紧凑目录。
+- **全域 MCP 协议矩阵**：顶部常驻 `Ateng-MCP` 文档中枢，下方默认收起 15 个 `mcp-server-*` 服务端列表，支持按 5 大能力域一键展开、全局展开/收起及搜索命中自动展开。
+- **早期技术沉淀独立保留**：将早年倾注心血整理的 `Ateng-Java`、`Ateng-Vue`、`Ateng-Linux` 三大专题文档站独立展示，保留原站供查阅留念。
 - **零运行时外部 API 依赖**：全量 40 个开源仓库与分发渠道徽章（Maven Central / npm / PyPI / GHCR / `llms.txt`）均由纯静态 TypeScript 注册表驱动，加载零抖动、不惧限流与外链裂图。
-- **轻量实用交互**：支持 `Ctrl/⌘ + K`（或 `/`）跨板块实时检索、原生 `<details>` 历史归档默认折叠与搜索命中自动展开，以及防首屏闪烁的亮/暗双模切换与跨标签页同步。
+- **轻量实用交互**：支持 `Ctrl/⌘ + K`（或 `/`）跨板块实时检索、原生 `<details>` 历史归档默认折叠与 `hidden="until-found"` 页内查找自动展开，以及防首屏闪烁的亮/暗双模切换与跨标签页同步。
 
 ---
 
-## 全景生态板块（31 活跃仓库 + 9 归档仓库）
+## 全景生态板块（31 活跃主力 + 3 早期沉淀 + 6 归档）
 
 ### 01 · 全栈工程体系（7 仓库）
 
@@ -85,9 +86,17 @@
 | **clip** | 基于 Tauri v2 + Rust + React 的跨平台桌面剪贴板历史管理器 | [GitHub](https://github.com/atengk/clip) |
 | **Ateng-Tools** | 纯前端离线安全开发者在线工具箱 | [在线工具](https://atengk.github.io/Ateng-Tools/) · [GitHub](https://github.com/atengk/Ateng-Tools) |
 
-### 05 · 历史归档（9 仓库，默认折叠展示）
+### 05 · 早期技术沉淀（3 仓库）
 
-保留 `Ateng-Project`（推荐迁移至 `ateng-solid`）、`Ateng-Java`（推荐 `ateng-boot` / `ateng-cloud`）、`Ateng-Vue`（推荐 `ateng-ui`）、`Ateng-Linux`（推荐 `deploy-templates`）、`fullstack-matrix`、`ruankao-software-designer`、`sxd-bot`、`Ateng Skills` 与 `Ateng-Agent` 的历史访问外链。
+| 项目 | 定位 | 入口 |
+| :--- | :--- | :--- |
+| **Java 后端技术文档** (`Ateng-Java`) | 早年整理的 Spring Boot / Cloud、分布式中间件、大数据与 Spring AI 实践笔记站 | [在线文档](https://atengk.github.io/java/) · [GitHub](https://github.com/atengk/Ateng-Java) |
+| **Vue 前端技术文档** (`Ateng-Vue`) | 早年整理的 Vue 3 + TypeScript 前端工程化与高频组件集成笔记站 | [在线文档](https://atengk.github.io/vue/) · [GitHub](https://github.com/atengk/Ateng-Vue) |
+| **Linux 运维技术文档** (`Ateng-Linux`) | 早年整理的 Linux 运维调优、Docker 容器化与 Kubernetes 部署实操笔记站 | [在线文档](https://atengk.github.io/linux/) · [GitHub](https://github.com/atengk/Ateng-Linux) |
+
+### 06 · 历史归档（6 仓库，默认折叠展示）
+
+保留 `Ateng-Project`（推荐迁移至 `ateng-solid`）、`fullstack-matrix`、`ruankao-software-designer`、`sxd-bot`、`Ateng Skills` 与 `Ateng-Agent` 的历史访问外链。
 
 ---
 
@@ -104,9 +113,9 @@ atengk.github.io/
 │   │   ├── SiteHeader.tsx          # 吸顶导航栏（锚点、Ctrl/⌘+K 检索、亮暗切换）
 │   │   ├── OpenSourceHero.tsx      # 工程化 Hero 与静态派生生态规模指标
 │   │   ├── FullStackSection.tsx    # 板块 01：三大底座 → ateng-solid 聚合套件
-│   │   ├── McpMatrixSection.tsx    # 板块 03：Ateng-MCP 文档中枢与 15 服务端筛选矩阵
-│   │   ├── CatalogSection.tsx      # 板块 02 & 04：双入口项目卡片通用板块
-│   │   ├── ArchiveSection.tsx      # 板块 05：原生 <details> 历史归档折叠区
+│   │   ├── McpMatrixSection.tsx    # 板块 03：Ateng-MCP 文档中枢与可折叠 15 服务端筛选矩阵
+│   │   ├── CatalogSection.tsx      # 板块 02 / 04 / 05：双入口项目卡片通用板块
+│   │   ├── ArchiveSection.tsx      # 板块 06：原生 <details> 历史归档折叠区
 │   │   └── SiteFooter.tsx          # 开源许可证与社区页脚
 │   ├── data/
 │   │   ├── types.ts                # 强类型领域模型定义
@@ -128,7 +137,7 @@ atengk.github.io/
 
 ## 维护与扩展
 
-后续新增或调整开源仓库仅需编辑 `./src/data/catalog.ts` 中的对应数组（`FOUNDATIONS`、`SOLID_SUITE.subRepos`、`MCP_SERVERS`、`AI_PROJECTS`、`DEVTOOLS_PROJECTS`、`ARCHIVED_PROJECTS`），Hero 规模指标与全局检索索引会自动联动更新。
+后续新增或调整开源仓库仅需编辑 `./src/data/catalog.ts` 中的对应数组（`FOUNDATIONS`、`SOLID_SUITE.subRepos`、`MCP_SERVERS`、`AI_PROJECTS`、`DEVTOOLS_PROJECTS`、`DOCS_PROJECTS`、`ARCHIVED_PROJECTS`），Hero 规模指标与全局检索索引会自动联动更新。
 
 ---
 

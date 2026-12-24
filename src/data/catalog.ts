@@ -1,5 +1,5 @@
 /**
- * 阿腾开源生态全量静态元数据注册表（31 个活跃仓库 + 9 个历史归档仓库）。
+ * 阿腾开源生态全量静态元数据注册表（31 个活跃主力仓库 + 3 个早期技术沉淀文档 + 6 个历史归档仓库）。
  *
  * 所有分发渠道标识与生态规模指标均基于静态契约派生，避免运行时依赖外部 API。
  *
@@ -39,6 +39,7 @@ export const NAV_ANCHORS: NavAnchor[] = [
   { id: 'ai', label: 'AI 工程' },
   { id: 'mcp', label: 'MCP 矩阵' },
   { id: 'devtools', label: '模板工具' },
+  { id: 'docs', label: '早期沉淀' },
   { id: 'archive', label: '历史归档' },
 ]
 
@@ -445,7 +446,53 @@ export const DEVTOOLS_PROJECTS: CatalogProject[] = [
   },
 ]
 
-/** 板块 5：历史归档资产（9 项，默认折叠并附迁移指引） */
+/** 板块 5：早期技术沉淀（Java / Vue / Linux 三大过往专题文档站） */
+export const DOCS_PROJECTS: CatalogProject[] = [
+  {
+    id: 'ateng-java',
+    title: 'Java 后端技术文档',
+    repoName: 'Ateng-Java',
+    subtitle: 'Spring Boot / Cloud 与企业级 Java 生态笔记站',
+    description:
+      '早年持续整理的 Java 后端专题手册，涵盖 Spring Boot / Cloud 微服务、分布式中间件、大数据组件与 Spring AI 实践记录，保留原站供查阅。',
+    docsUrl: 'https://atengk.github.io/java/',
+    repoUrl: 'https://github.com/atengk/Ateng-Java',
+    badge: 'Java 笔记',
+    tags: ['Spring Boot', '分布式中间件', 'Spring AI'],
+    icon: 'java',
+    accent: 'amber',
+  },
+  {
+    id: 'ateng-vue',
+    title: 'Vue 前端技术文档',
+    repoName: 'Ateng-Vue',
+    subtitle: 'Vue 3 + TypeScript 前端工程化实践笔记站',
+    description:
+      '记录早年搭建现代前端体系时的实战心得，覆盖 Vue 3 组合式 API、TypeScript 类型工程、构建配置、样式方案与高频组件集成笔记。',
+    docsUrl: 'https://atengk.github.io/vue/',
+    repoUrl: 'https://github.com/atengk/Ateng-Vue',
+    badge: 'Vue 笔记',
+    tags: ['Vue 3', 'TypeScript', '前端工程化'],
+    icon: 'vue',
+    accent: 'emerald',
+  },
+  {
+    id: 'ateng-linux',
+    title: 'Linux 运维技术文档',
+    repoName: 'Ateng-Linux',
+    subtitle: 'Linux 系统运维、Docker 容器化与 K8s 实践笔记站',
+    description:
+      '汇总早年一线服务器运维与部署积累，包括 Linux 常用调优、Shell 脚本、网络排错、Docker 容器编排与 Kubernetes 集群部署实操记录。',
+    docsUrl: 'https://atengk.github.io/linux/',
+    repoUrl: 'https://github.com/atengk/Ateng-Linux',
+    badge: 'Linux 笔记',
+    tags: ['Linux 运维', 'Docker', 'Kubernetes'],
+    icon: 'linux',
+    accent: 'sky',
+  },
+]
+
+/** 板块 6：历史归档资产（6 项，默认折叠并附迁移指引） */
 export const ARCHIVED_PROJECTS: ArchivedProject[] = [
   {
     id: 'archive-project',
@@ -458,42 +505,6 @@ export const ARCHIVED_PROJECTS: ArchivedProject[] = [
     successorName: 'ateng-solid',
     successorAnchor: '#fullstack',
     tags: ['RuoYi-Plus', '中后台脚手架'],
-  },
-  {
-    id: 'archive-java',
-    title: 'Java 后端技术文档',
-    repoName: 'Ateng-Java',
-    description: 'Spring Boot / Cloud、分布式中间件、大数据与 Spring AI 早期后端知识沉淀站。',
-    docsUrl: 'https://atengk.github.io/java/',
-    repoUrl: 'https://github.com/atengk/Ateng-Java',
-    archiveReason: '工程沉淀已收口至基础设施底座',
-    successorName: 'ateng-boot / ateng-cloud',
-    successorAnchor: '#fullstack',
-    tags: ['Spring Boot', 'Java 后端'],
-  },
-  {
-    id: 'archive-vue',
-    title: 'Vue 前端技术文档',
-    repoName: 'Ateng-Vue',
-    description: 'Vue 3、TypeScript 与样式工程化早期前端实践文档与组件集成笔记。',
-    docsUrl: 'https://atengk.github.io/vue/',
-    repoUrl: 'https://github.com/atengk/Ateng-Vue',
-    archiveReason: '工程沉淀已收口至前端底座套件',
-    successorName: 'ateng-ui',
-    successorAnchor: '#fullstack',
-    tags: ['Vue 3', 'TypeScript'],
-  },
-  {
-    id: 'archive-linux',
-    title: 'Linux 与容器运维文档',
-    repoName: 'Ateng-Linux',
-    description: 'Linux 基础运维、Docker 容器化与 Kubernetes 集群部署早期笔记知识库。',
-    docsUrl: 'https://atengk.github.io/linux/',
-    repoUrl: 'https://github.com/atengk/Ateng-Linux',
-    archiveReason: '交付实践已升级为可验证部署模板',
-    successorName: 'deploy-templates',
-    successorAnchor: '#devtools',
-    tags: ['Linux', 'Docker / K8s'],
   },
   {
     id: 'archive-fullstack-matrix',
@@ -547,7 +558,7 @@ export const ARCHIVED_PROJECTS: ArchivedProject[] = [
   },
 ]
 
-/** 活跃开源仓库总数（静态派生：3 底座 + 1 套件 + 3 子仓 + 3 AI + 1 MCP 中枢 + 15 MCP 服务 + 5 工具模板 = 31） */
+/** 活跃主力开源仓库总数（静态派生：3 底座 + 1 套件 + 3 子仓 + 3 AI + 1 MCP 中枢 + 15 MCP 服务 + 5 工具模板 = 31） */
 export const ACTIVE_REPO_COUNT =
   FOUNDATIONS.length +
   1 +
@@ -557,10 +568,10 @@ export const ACTIVE_REPO_COUNT =
   MCP_SERVERS.length +
   DEVTOOLS_PROJECTS.length
 
-/** 全站索引开源仓库总数（31 活跃 + 9 归档 = 40） */
-export const TOTAL_REPO_COUNT = ACTIVE_REPO_COUNT + ARCHIVED_PROJECTS.length
+/** 全站索引开源仓库总数（31 活跃主力 + 3 早期沉淀 + 6 历史归档 = 40） */
+export const TOTAL_REPO_COUNT = ACTIVE_REPO_COUNT + DOCS_PROJECTS.length + ARCHIVED_PROJECTS.length
 
-/** Hero 一行生态概览项（与下方四大活跃板块 1:1 严格对齐，仓库数由注册表自动派生） */
+/** Hero 一行生态概览项（与下方四大活跃主力板块 1:1 严格对齐，仓库数由注册表自动派生） */
 export const ECOSYSTEM_METRICS: EcosystemMetric[] = [
   {
     label: '全栈工程体系',

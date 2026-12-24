@@ -1,7 +1,7 @@
 /**
  * 现代开源生态门户工程化 Hero 首屏组件。
  *
- * 呈现开源品牌定位、核心标语、主次行动按钮及与四大活跃板块 1:1 对应的极简无框概览条。
+ * 呈现开源品牌定位、核心标语、主次行动按钮及与四大活跃主力板块 1:1 对应的极简无框概览条。
  *
  * @author Ateng
  * @since 2026-12-20
@@ -87,7 +87,7 @@ export function OpenSourceHero() {
           </a>
         </div>
 
-        {/* 5. 极简无框一行生态概览条（与下方四大活跃板块 1:1 对齐，点击直达） */}
+        {/* 5. 极简无框一行生态概览条（与下方四大活跃主力板块 1:1 对齐，点击直达） */}
         <nav
           aria-label="核心生态板块概览"
           className="pt-3 sm:pt-4 flex flex-wrap items-center justify-center gap-x-1.5 sm:gap-x-2 gap-y-1.5"

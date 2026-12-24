@@ -1,7 +1,7 @@
 /**
  * 开源生态门户吸顶导航栏组件。
  *
- * 提供品牌标识、五大板块锚点直达、Ctrl/⌘+K 快捷实时检索、亮暗主题切换与 GitHub 主页入口。
+ * 提供品牌标识、六大板块锚点直达、Ctrl/⌘+K 快捷实时检索、亮暗主题切换与 GitHub 主页入口。
  *
  * @author Ateng
  * @since 2026-12-20
@@ -78,13 +78,13 @@ export function SiteHeader({ searchQuery, onSearchChange, theme, onToggleTheme }
         </a>
 
         {/* 2. 中部板块锚点导航（宽屏展示） */}
-        <nav aria-label="主导航" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="主导航" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {NAV_ANCHORS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               className={cn(
-                'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150',
+                'px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-150',
                 'text-slate-600 hover:text-slate-950 hover:bg-slate-100/80',
                 'dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/80',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500'
